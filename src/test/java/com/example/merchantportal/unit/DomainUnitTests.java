@@ -68,7 +68,7 @@ class DomainUnitTests {
 
     @Test
     void rateLimiterAllowsOnlyConfiguredAttempts() {
-        RateLimiter limiter = new RateLimiter(new SecurityProperties(12, 15, 5, 90));
+        RateLimiter limiter = new RateLimiter(new SecurityProperties(12, 15, 5, 90, false, java.util.List.of()));
         assertThat(limiter.allow("ip:user")).isTrue();
         assertThat(limiter.allow("ip:user")).isTrue();
         assertThat(limiter.allow("ip:user")).isTrue();

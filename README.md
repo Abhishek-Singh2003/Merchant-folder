@@ -5,7 +5,7 @@ Production-grade Spring Boot 3 backend for fintech-style merchant onboarding, KY
 ## Stack
 
 - Java 17, Spring Boot 3, Spring Security 6
-- PostgreSQL with Flyway migrations
+- MySQL with Flyway migrations
 - JWT auth with permission authorities
 - Redis-ready cache/rate-limit layer
 - Maven, Docker, Docker Compose
@@ -17,13 +17,40 @@ Production-grade Spring Boot 3 backend for fintech-style merchant onboarding, KY
 docker compose up --build
 ```
 
+The default local database is MySQL:
+
+- Database: `merchant`
+- Username: `root`
+- Password: `Singh@123`
+
 Set a strong JWT secret before running outside local development:
 
 ```bash
 export JWT_SECRET="replace-with-at-least-512-bits-of-random-secret-material"
 ```
 
-The API starts on `https://localhost:8080` behind the configured secure-channel policy. In local reverse-proxy setups, pass `X-Forwarded-Proto: https`.
+The backend starts on `http://localhost:8080` for local development and serves the built React app from the same port. Set `REQUIRE_HTTPS=true` in production.
+
+## Frontend
+
+The React frontend lives in `frontend/`.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. The Vite dev server proxies `/api` to the backend target configured in `frontend/vite.config.ts`.
+
+Production build:
+
+```bash
+cd frontend
+npm run build
+```
+
+To serve the frontend from Spring Boot, copy `frontend/dist` into `src/main/resources/static` and run the backend. The Dockerfile does this automatically during image builds.
 
 ## Main APIs
 

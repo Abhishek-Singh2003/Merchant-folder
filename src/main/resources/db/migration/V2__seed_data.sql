@@ -1,7 +1,7 @@
 insert into merchants (id, business_name, pan, gst, gst_expiry_date, gst_expiry_within_one_year, status)
 values
-('10000000-0000-0000-0000-000000000001', 'Acme Payments Pvt Ltd', 'ABCDE1234F', '27ABCDE1234F1Z5', current_date + interval '18 months', false, 'APPROVED'),
-('10000000-0000-0000-0000-000000000002', 'Review Queue Stores', 'PQRSX1234Z', '29PQRSX1234Z1Z9', current_date + interval '6 months', true, 'SUBMITTED');
+('10000000-0000-0000-0000-000000000001', 'Acme Payments Pvt Ltd', 'ABCDE1234F', '27ABCDE1234F1Z5', date_add(current_date, interval 18 month), false, 'APPROVED'),
+('10000000-0000-0000-0000-000000000002', 'Review Queue Stores', 'PQRSX1234Z', '29PQRSX1234Z1Z9', date_add(current_date, interval 6 month), true, 'SUBMITTED');
 
 insert into user_accounts (id, username, password_hash, enabled, two_factor_enabled, totp_secret, merchant_id)
 values
@@ -29,5 +29,5 @@ values
 
 insert into payment_transactions (id, merchant_id, amount, refunded_amount, status, payment_mode, occurred_at, customer_vpa_masked)
 values
-('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 1000.00, 0, 'SUCCESS', 'UPI', now() - interval '2 hours', 'a***@upi'),
-('30000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 2500.00, 0, 'SUCCESS', 'CARD', now() - interval '1 hours', 'c***@bank');
+('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 1000.00, 0, 'SUCCESS', 'UPI', date_sub(now(6), interval 2 hour), 'a***@upi'),
+('30000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 2500.00, 0, 'SUCCESS', 'CARD', date_sub(now(6), interval 1 hour), 'c***@bank');

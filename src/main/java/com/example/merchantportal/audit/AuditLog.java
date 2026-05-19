@@ -6,6 +6,8 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -15,6 +17,7 @@ import java.util.UUID;
 public class AuditLog {
     @Id
     @GeneratedValue
+    @JdbcTypeCode(SqlTypes.CHAR)
     private UUID id;
 
     @Column(nullable = false)
@@ -32,10 +35,10 @@ public class AuditLog {
     @Column(nullable = false)
     private String ipAddress;
 
-    @Column(columnDefinition = "jsonb")
+    @Column(columnDefinition = "json")
     private String beforeJson;
 
-    @Column(columnDefinition = "jsonb")
+    @Column(columnDefinition = "json")
     private String afterJson;
 
     @CreationTimestamp
