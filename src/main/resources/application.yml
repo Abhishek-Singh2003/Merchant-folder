@@ -1,0 +1,58 @@
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        secure: true
+        same-site: strict
+  forward-headers-strategy: framework
+
+spring:
+  application:
+    name: merchant-management-admin-portal
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/merchant_portal}
+    username: ${DB_USERNAME:merchant_app}
+    password: ${DB_PASSWORD:merchant_app_password}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+  flyway:
+    enabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  servlet:
+    multipart:
+      max-file-size: ${MAX_UPLOAD_SIZE:10MB}
+      max-request-size: ${MAX_REQUEST_SIZE:12MB}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+
+app:
+  jwt:
+    issuer: ${JWT_ISSUER:merchant-portal}
+    secret: ${JWT_SECRET:change-this-512-bit-secret-change-this-512-bit-secret}
+    expiry-minutes: ${JWT_EXPIRY_MINUTES:30}
+  security:
+    bcrypt-strength: ${BCRYPT_STRENGTH:12}
+    login-window-minutes: ${LOGIN_WINDOW_MINUTES:15}
+    max-login-attempts: ${MAX_LOGIN_ATTEMPTS:5}
+    password-rotation-days: ${PASSWORD_ROTATION_DAYS:90}
+  uploads:
+    storage-dir: ${UPLOAD_STORAGE_DIR:./data/uploads}
+    max-bytes: ${UPLOAD_MAX_BYTES:10485760}
+  pci:
+    tokenization-endpoint: ${TOKENIZATION_ENDPOINT:https://token-vault.internal}
